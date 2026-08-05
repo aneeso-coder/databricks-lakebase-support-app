@@ -1,5 +1,5 @@
-flask
-psycopg2-binary
-databricks-sdk
-python-dotenv
-sqlalchemy
+Flask>=3.0.3
+SQLAlchemy>=2.0.30
+psycopg2-binary>=2.9.9
+databricks-sdk>=0.30.0
+python-dotenv>=1.0.1
