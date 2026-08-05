@@ -15,12 +15,12 @@ client = WorkspaceClient()
 
 
 client.secrets.create_scope(
-    scope="database"
+    scope="db_connection"
 )
 
 
 client.secrets.put_secret(
-    scope="database",
+    scope="db_connection",
     key="lakebase-url",
     string_value=getpass.getpass(
         "Paste your Lakebase URL: "
@@ -29,7 +29,7 @@ client.secrets.put_secret(
 
 
 client.secrets.put_acl(
-    scope="database",
+    scope="db_connection",
     principal="users",
     permission=workspace.AclPermission.READ,
 )
