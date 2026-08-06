@@ -1,6 +1,6 @@
 INSERT INTO tickets (title, status, created_by)
 VALUES
-("Laptop won't boot", 'open', 'John'),
+('Laptop not booting', 'open', 'John'),
 ('VPN connection issue', 'in_progress', 'Sarah'),
 ('Email access problem', 'resolved', 'Michael');
 
