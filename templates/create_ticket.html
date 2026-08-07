@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Ticket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>New Ticket</h1>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('create_ticket_route') }}">
+            <label>
+                Title
+                <input type="text" name="title" value="{{ title or '' }}" required>
+            </label>
+
+            <button type="submit">Create ticket</button>
+        </form>
+
+        <p><a href="{{ url_for('home') }}">Back to tickets</a></p>
+    </div>
+</body>
+</html>
