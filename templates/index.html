@@ -25,7 +25,7 @@
                 {% for ticket in tickets %}
                 <tr>
                     <td>#{{ "%04d"|format(ticket.ticket_id) }}</td>
-                    <td>{{ ticket.title }}</td>
+                    <td><a href="{{ url_for('ticket_detail', ticket_id=ticket.ticket_id) }}">{{ ticket.title }}</a></td>
                     <td>{{ ticket.status }}</td>
                     <td>{{ ticket.created_by }}</td>
                     <td>{{ ticket.created_at }}</td>

@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 from src.schema import create_schema
 from src.seed import seed_database
-from src.tickets import get_all_tickets, create_ticket
+from src.tickets import get_all_tickets, get_ticket_by_id, create_ticket
+from src.messages import get_messages_for_ticket, add_message
 
 import os
 
@@ -52,6 +53,48 @@ def create_ticket_route():
 
     return render_template("create_ticket.html")
 
+
+@app.route("/tickets/<int:ticket_id>")
+def ticket_detail(ticket_id):
+    ticket = get_ticket_by_id(ticket_id)
+
+    if ticket is None:
+        abort(404)
+
+    messages = get_messages_for_ticket(ticket_id)
+    return render_template(
+        "ticket_detail.html",
+        ticket=ticket,
+        messages=messages,
+    )
+
+
+@app.route("/tickets/<int:ticket_id>/messages", methods=["POST"])
+def add_message_route(ticket_id):
+    ticket = get_ticket_by_id(ticket_id)
+
+    if ticket is None:
+        abort(404)
+
+    message_text = request.form.get("message_text", "")
+
+    try:
+        add_message(
+            ticket_id=ticket_id,
+            message_text=message_text,
+            author=_current_user_email(),
+        )
+    except ValueError as error:
+        messages = get_messages_for_ticket(ticket_id)
+        return render_template(
+            "ticket_detail.html",
+            ticket=ticket,
+            messages=messages,
+            error=str(error),
+            message_text=message_text,
+        )
+
+    return redirect(url_for("ticket_detail", ticket_id=ticket_id))
 
 if __name__ == "__main__":
     port = int(
