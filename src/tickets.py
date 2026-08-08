@@ -81,3 +81,26 @@ def create_ticket(title, created_by, status="open"):
         """,
         (title, status, created_by)
     )
+
+
+def update_ticket_status(ticket_id, status):
+    """
+    Update a ticket's status.
+
+    Returns the number of rows updated.
+    Raises ValueError on invalid status.
+    """
+
+    if status not in VALID_STATUSES:
+        raise ValueError(
+            f"status must be one of {VALID_STATUSES}"
+        )
+
+    return run_write(
+        """
+        UPDATE tickets
+        SET status = %s
+        WHERE ticket_id = %s
+        """,
+        (status, ticket_id)
+    )

@@ -16,6 +16,18 @@
             &middot; {{ ticket.created_at }}
         </p>
 
+        <form method="POST" action="{{ url_for('update_status_route', ticket_id=ticket.ticket_id) }}">
+            <label>
+                Status
+                <select name="status">
+                    <option value="open"        {% if ticket.status == 'open' %}selected{% endif %}>open</option>
+                    <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>in_progress</option>
+                    <option value="resolved"    {% if ticket.status == 'resolved' %}selected{% endif %}>resolved</option>
+                </select>
+            </label>
+            <button type="submit">Update status</button>
+        </form>
+
         <h2>Messages</h2>
 
         {% if messages %}

@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, abort
 from src.schema import create_schema
 from src.seed import seed_database
-from src.tickets import get_all_tickets, get_ticket_by_id, create_ticket
+from src.tickets import get_all_tickets, get_ticket_by_id, create_ticket, update_ticket_status
 from src.messages import get_messages_for_ticket, add_message
 
 import os
@@ -95,6 +95,24 @@ def add_message_route(ticket_id):
         )
 
     return redirect(url_for("ticket_detail", ticket_id=ticket_id))
+
+
+@app.route("/tickets/<int:ticket_id>/status", methods=["POST"])
+def update_status_route(ticket_id):
+    ticket = get_ticket_by_id(ticket_id)
+
+    if ticket is None:
+        abort(404)
+
+    status = request.form.get("status", "")
+
+    try:
+        update_ticket_status(ticket_id=ticket_id, status=status)
+    except ValueError:
+        pass
+
+    return redirect(url_for("ticket_detail", ticket_id=ticket_id))
+
 
 if __name__ == "__main__":
     port = int(
