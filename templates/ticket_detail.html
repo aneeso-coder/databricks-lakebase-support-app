@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket #{{ "%04d"|format(ticket.ticket_id) }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <p><a href="{{ url_for('home') }}">&larr; Back to tickets</a></p>
+
+        <h1>{{ ticket.title }}</h1>
+        <p>
+            #{{ "%04d"|format(ticket.ticket_id) }}
+            &middot; {{ ticket.status }}
+            &middot; opened by {{ ticket.created_by }}
+            &middot; {{ ticket.created_at }}
+        </p>
+
+        <h2>Messages</h2>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>
+                <strong>{{ message.author }}</strong>
+                <span class="timestamp">{{ message.created_at }}</span>
+                <p>{{ message.message_text }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No messages yet.</p>
+        {% endif %}
+
+        <h2>Add a message</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('add_message_route', ticket_id=ticket.ticket_id) }}">
+            <textarea name="message_text" rows="3" required>{{ message_text or '' }}</textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</body>
+</html>
